@@ -1,4 +1,4 @@
-# dsh-cothink · 辅助思辨
+# dsh-cothink-kusmio · 辅助思辨
 
 > 给复杂问题配一个“思辨搭子”：**7 个核心角色 + 1 个可选角色、7 阶段、8 道门禁、证据权重、迭代收敛、明确停止**。
 
@@ -105,18 +105,18 @@ w = (相关性 R + 直接性 D + 可靠性 Q + 独立性 I + 时效性 T + (5 - 
 ### 从本地目录
 
 ```bash
-dsh plugin --profile desktop add /absolute/path/to/dsh-cothink
+dsh plugin --profile desktop add /absolute/path/to/dsh-cothink-kusmio
 ```
 
 ### 从 GitHub
 
 ```bash
-dsh plugin --profile desktop add github:QIAOYU-kyo/dsh-cothink
+dsh plugin --profile desktop add github:QIAOYU-kyo/dsh-cothink-kusmio
 ```
 
 安装后**完全退出 DSH（托盘也退）再启动**。新建会话 → 模式选择器 → **辅助思辨**。
 
-> 包名当前保留 `@local/dsh-deliberation-preset`（本机 link 安装用）；仓库名是 `dsh-cothink`。
+> 包名当前保留 `@local/dsh-deliberation-preset`（本机 link 安装用）；GitHub 仓库名是 `dsh-cothink-kusmio`。
 
 > 预设是可信配置，能执行宿主代码。安装前请读 `cordis.patch.yml` 与 `skills/deliberation-protocol/SKILL.md`。
 
@@ -174,7 +174,7 @@ MIT。见 [LICENSE](LICENSE)。
 
 ## English
 
-**Assisted Deliberation (dsh-cothink)** is an experimental DeepSeek Harness agent preset for complex, contested, high-stakes decisions. It combines Toulmin argument mapping (Argdown), weighted evidence, at least three competing hypotheses with ACH, causal/decision analysis, adversarial review, explicit stopping rules, and a dialectical synthesis that is not a compromise.
+**Assisted Deliberation (dsh-cothink-kusmio)** is an experimental DeepSeek Harness agent preset for complex, contested, high-stakes decisions. It combines Toulmin argument mapping (Argdown), weighted evidence, at least three competing hypotheses with ACH, causal/decision analysis, adversarial review, explicit stopping rules, and a dialectical synthesis that is not a compromise.
 
 Highlights: 7 core roles + 1 optional; 7 phases; 8 gates; evidence weights with a six-dimension rubric; iteration `D_t / C_t / M_t / W_t / U_t`; stop states `CONVERGED / PROVISIONAL / SATURATED / DIMINISHING / BUDGET / KILL / ESCALATE / USER_STOP`; alignment with UK parliamentary stages, jury deliberation, Delphi rounds, ICD 203 analytic standards, and board governance.
 

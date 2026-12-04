@@ -1,4 +1,4 @@
-# 辅助思辨（dsh-cothink）agent preset。
+# 辅助思辨（dsh-cothink-kusmio）agent preset。
 # 安装后重启 DSH，新建会话时在模式选择器里选「辅助思辨」。
 # 该 preset 不绑定模型；模型仍在会话里单独选择。需要多模型独立作答时，
 # 可另装 dsh-council 作为可选的“全会”发散引擎。

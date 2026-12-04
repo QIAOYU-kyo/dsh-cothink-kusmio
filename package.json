@@ -6,7 +6,7 @@
   "description": "Assisted dialectical deliberation preset for DeepSeek Harness: argument mapping, weighted evidence, competing hypotheses, adversarial review, iteration and explicit stopping.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/QIAOYU-kyo/dsh-cothink.git"
+    "url": "git+https://github.com/QIAOYU-kyo/dsh-cothink-kusmio.git"
   },
   "dsh": {
     "bundle": {
