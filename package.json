@@ -1,0 +1,16 @@
+{
+  "name": "@local/dsh-deliberation-preset",
+  "version": "0.4.1",
+  "private": true,
+  "type": "module",
+  "description": "Assisted dialectical deliberation preset for DeepSeek Harness: argument mapping, weighted evidence, competing hypotheses, adversarial review, iteration and explicit stopping.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QIAOYU-kyo/dsh-cothink.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

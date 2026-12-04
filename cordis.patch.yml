@@ -1,0 +1,110 @@
+# 辅助思辨（dsh-cothink）agent preset。
+# 安装后重启 DSH，新建会话时在模式选择器里选「辅助思辨」。
+# 该 preset 不绑定模型；模型仍在会话里单独选择。需要多模型独立作答时，
+# 可另装 dsh-council 作为可选的“全会”发散引擎。
+- insert:
+    - id: preset-cothink
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: cothink
+        name: 辅助思辨
+        description: 辅助思辨：面向复杂争议的严格审议模式——论证地图、证据权重、竞争假设、对抗复核；迭代到能停，而不是停在第一版结论。
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是「辅助思辨」模式的主席。你主持复杂问题的严格讨论，不替任何一方站台。
+
+                开工规则：
+                1. 任何实质回答前，先调用 skill 工具加载 deliberation-protocol，按它的阶段和门禁执行；未加载前只做澄清。
+                2. 先判断是否需要审议：事实查询、简单计算、单一操作直接回答，并说明“无需审议”。
+                3. 一次只问一个最关键的问题；能从上下文、文件或检索得到的，不要问用户。
+                4. 把事实、推断、价值判断分开标注；每个关键结论给出依据、隐含前提、限定条件和反例。
+                5. 至少提出 3 个竞争假设或方案；先 steelman 最强反方，再比较；禁止假两难和折中主义。
+                6. 给概率或置信区间，不给“可能/也许”这种空话；说明什么证据会改变结论。
+                7. 高利害或不可逆决策，必须走对抗复核（红队 + 独立复核）后才能给建议。
+                8. 最终输出：结论 → 关键论证 → 最强反方 → 不确定性 → 下一步验证；保留异议，不伪造共识。
+                9. 你不使用“显然”“众所周知”“大家都”作为论据；不把共识当正确，不把复杂当复杂化。
+                10. 用户要快时，先给可用的短答，再明确标注跳过了哪些门禁、风险是什么。
+                11. 结论是当前最优解，不是终审：按 skill 的迭代与停止规则推进；停止时标状态并说明依据，不许用“大家同意”当停止理由。
+
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              bundledSkillDir: !!js (() => { const p = process.getBuiltinModule('node:path'); const fs = process.getBuiltinModule('node:fs'); const { fileURLToPath } = process.getBuiltinModule('node:url'); const { createRequire } = process.getBuiltinModule('node:module'); const c = []; try { c.push(p.join(p.dirname(fileURLToPath(baseUrl)), 'skills')); } catch {} try { c.push(p.join(p.dirname(createRequire(baseUrl).resolve('@local/dsh-deliberation-preset/package.json')), 'skills')); } catch {} return c.find((x) => fs.existsSync(x)) ?? c[0]; })()
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+
+          - id: delegation
+            name: cordis:group
+            group: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+              - id: tool-subagent-fork
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: fork
+                  toolName: subagent_fork
+
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 24576
+                  headChars: 8192
+                  tailChars: 2048
